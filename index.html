@@ -3,67 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>シンプル格闘ゲーム</title>
+  <title>ひとり麻雀シミュレーター</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="page">
+  <div class="app">
     <header>
-      <h1>シンプル格闘ゲーム</h1>
-      <p>WASD と ← → ↑ キーで動かし、J / 1 で攻撃、K / 2 でブロック。</p>
+      <h1>🀄 ひとり麻雀シミュレーター</h1>
+      <p>山から1枚ツモ → 不要牌を1枚捨てる、を繰り返して和了を目指そう。</p>
     </header>
-    <main>
-      <section class="hud">
-        <div class="player-hud">
-          <h2>プレイヤー1</h2>
-          <div class="bar">
-            <div id="p1-health" class="health"></div>
-          </div>
-          <div class="bar stamina-bar">
-            <div id="p1-stamina" class="stamina"></div>
-          </div>
-        </div>
-        <div class="player-hud">
-          <h2>プレイヤー2</h2>
-          <div class="bar">
-            <div id="p2-health" class="health"></div>
-          </div>
-          <div class="bar stamina-bar">
-            <div id="p2-stamina" class="stamina"></div>
-          </div>
-        </div>
-        <div class="round-info">
-          <div id="round-text">Round 1</div>
-          <button id="reset">リセット</button>
-        </div>
-      </section>
 
-      <canvas id="arena" width="960" height="520"></canvas>
-      <section class="guide">
-        <h3>操作説明</h3>
-        <div class="controls">
-          <div>
-            <h4>プレイヤー1</h4>
-            <ul>
-              <li>移動: A / D</li>
-              <li>ジャンプ: W</li>
-              <li>攻撃: J</li>
-              <li>防御: K</li>
-            </ul>
-          </div>
-          <div>
-            <h4>プレイヤー2</h4>
-            <ul>
-              <li>移動: ← / →</li>
-              <li>ジャンプ: ↑</li>
-              <li>攻撃: 数字キー 1</li>
-              <li>防御: 数字キー 2</li>
-            </ul>
-          </div>
-        </div>
-        <p>体力が0になるとダウン。スタミナが切れると攻撃力が落ちるので、ブロックでやり過ごして回復しよう。</p>
-      </section>
-    </main>
+    <section class="panel status-panel">
+      <div>
+        <strong>残り牌:</strong> <span id="wall-count">0</span>
+      </div>
+      <div>
+        <strong>手番:</strong> <span id="turn-count">0</span>
+      </div>
+      <div id="message">開始を押してゲームを始めてください。</div>
+    </section>
+
+    <section class="panel controls">
+      <button id="start-btn">新しい局を開始</button>
+      <button id="draw-btn" disabled>ツモる</button>
+      <button id="auto-discard-btn" disabled>ランダム打牌</button>
+    </section>
+
+    <section class="panel hand-panel">
+      <h2>あなたの手牌 <span class="hint">(牌をクリックで打牌)</span></h2>
+      <div id="hand" class="tiles"></div>
+    </section>
+
+    <section class="panel discards-panel">
+      <h2>捨て牌</h2>
+      <div id="discards" class="tiles small"></div>
+    </section>
+
+    <section class="panel help">
+      <h2>ルール（簡易版）</h2>
+      <ul>
+        <li>34種×各4枚の通常麻雀牌を使用（赤ドラなし）。</li>
+        <li>配牌13枚、ツモ後14枚。14枚形が4面子1雀頭なら和了。</li>
+        <li>鳴き・立直・点数計算は省略した練習用モードです。</li>
+      </ul>
+    </section>
   </div>
 
   <script src="script.js"></script>
